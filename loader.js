@@ -1,5 +1,7 @@
 (function () {
-  const PAYLOAD_URL = "https://cdn.jsdelivr.net/gh/Forgot-ai/scg@main/payload.js";
+  const SELF = (document.currentScript && document.currentScript.src) || "";
+  const BASE = /^https?:\/\//.test(SELF) ? SELF.replace(/[^\/]*$/, "") : "https://cdn.jsdelivr.net/gh/Forgot-ai/scg@main/";
+  const PAYLOAD_URL = BASE + "payload.js";
 
   const CSS = `
     #lockgate { position: fixed; inset: 0; z-index: 2147483647; overflow: hidden; background: #000;
@@ -138,7 +140,7 @@
       const key = input.value;
       if (!key) { err.textContent = "Enter a key."; return; }
       err.textContent = "";
-      btn.disabled = true; input.disabled = true; btn.textContent = "Checking…";
+      btn.disabled = true; input.disabled = true; btn.textContent = "Checking\u2026";
       let who = null;
       try { who = await unlock(key); }
       catch (e) { fail(e && e.message === "nocrypto" ? "This page needs https to unlock." : "Couldn't reach the file."); return; }
